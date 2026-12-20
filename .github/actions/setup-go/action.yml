@@ -9,9 +9,14 @@ runs:
   using: composite
   steps:
     - name: Set up Go
-      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
       with:
         go-version-file: go.mod
         cache: ${{ inputs.cache == 'true' }}
         cache-dependency-path: go.sum
         check-latest: false
+    # Later GOPROXY=off steps need every module locally, including ones a
+    # dependency bump added after the module cache was saved.
+    - name: Download modules
+      shell: bash
+      run: go mod download
