@@ -6,7 +6,7 @@ require (
 	github.com/go-git/go-git/v5 v5.19.4
 	github.com/philippgille/chromem-go v0.7.0
 	github.com/spf13/cobra v1.10.2
-	github.com/tmc/langchaingo v0.1.16
+	github.com/tmc/langchaingo v0.1.17
 	gopkg.in/yaml.v3 v3.0.1
 	modernc.org/sqlite v1.64.0
 )
