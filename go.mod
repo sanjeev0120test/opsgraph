@@ -3,10 +3,10 @@ module github.com/sanjeev0120test/opsgraph
 go 1.26.12
 
 require (
-	github.com/go-git/go-git/v5 v5.19.4
+	github.com/go-git/go-git/v5 v5.19.5
 	github.com/philippgille/chromem-go v0.7.0
 	github.com/spf13/cobra v1.10.2
-	github.com/tmc/langchaingo v0.1.17
+	github.com/tmc/langchaingo v0.1.18
 	gopkg.in/yaml.v3 v3.0.1
 	modernc.org/sqlite v1.64.0
 )
