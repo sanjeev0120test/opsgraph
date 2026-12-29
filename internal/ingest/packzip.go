@@ -167,7 +167,14 @@ func UnzipPack(src, dest string) error {
 }
 
 func extractZipFile(f *zip.File, dest string) (int64, error) {
+	// CodeQL go/zipslip sanitizes an archive entry only after an explicit ".." check.
+	if strings.Contains(f.Name, "..") {
+		return 0, fmt.Errorf("unsafe path in pack: %q", f.Name)
+	}
 	name := strings.ReplaceAll(f.Name, "\\", "/")
+	if strings.Contains(name, "..") {
+		return 0, fmt.Errorf("unsafe path in pack: %q", f.Name)
+	}
 	if name == "" || strings.HasPrefix(name, "/") || strings.Contains(name, ":") {
 		return 0, fmt.Errorf("unsafe path in pack: %q", f.Name)
 	}
