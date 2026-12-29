@@ -12,8 +12,8 @@ name: ci
 # Windows/macOS/arm64 stay on -short. Required aggregator: "all checks passed".
 # Pull requests run the ubuntu test lane only so macOS/Windows runner queues
 # cannot stretch the merge gate past a few minutes. Push to main still runs
-# the full 3-OS matrix. Re-run a main push from the Actions tab if a
-# GITHUB_TOKEN merge skipped the push workflow. Owner-token merges still start it.
+# the full 3-OS matrix. A GITHUB_TOKEN merge does not create a push run, so
+# there is nothing to re-run from the Actions tab. An owner-token merge starts it.
 # Tag pushes are owned by release.yml (skip here to avoid duplicate runners).
 
 on:
