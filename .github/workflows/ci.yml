@@ -10,6 +10,9 @@ name: ci
 # Stay on actions/cache v4.2.4. v5+ uses a new cache service and would miss
 # the entries saved by run 36264189646.
 # Windows/macOS/arm64 stay on -short. Required aggregator: "all checks passed".
+# Pull requests run the ubuntu test lane only so macOS/Windows runner queues
+# cannot stretch the merge gate past a few minutes. Push to main still runs
+# the full 3-OS matrix.
 # Tag pushes are owned by release.yml (skip here to avoid duplicate runners).
 
 on:
@@ -257,18 +260,7 @@ jobs:
       actions: write
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-24.04
-            race: true
-            smoke: full
-          - os: macos-latest
-            # Race+CGO covered on ubuntu; macos stays lean for install/smoke contracts.
-            race: false
-            smoke: compact
-          - os: windows-latest
-            race: false
-            smoke: compact
+      matrix: ${{ fromJSON(github.event_name == 'pull_request' && '{"include":[{"os":"ubuntu-24.04","race":true,"smoke":"full"}]}' || '{"include":[{"os":"ubuntu-24.04","race":true,"smoke":"full"},{"os":"macos-latest","race":false,"smoke":"compact"},{"os":"windows-latest","race":false,"smoke":"compact"}]}') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -998,7 +990,7 @@ jobs:
             echo "| lint | ${{ needs.lint.result }} |"
             echo "| PSScriptAnalyzer | ${{ needs.installers.result }} |"
             echo "| staticcheck | ${{ needs.staticcheck.result }} |"
-            echo "| test (3-OS matrix) | ${{ needs.test.result }} |"
+            echo "| test (ubuntu on PRs; 3-OS on main) | ${{ needs.test.result }} |"
             echo "| cover + fuzz | ${{ needs.cover.result }} |"
             echo "| cross + release-pack | ${{ needs.cross.result }} |"
             echo "| govulncheck | ${{ needs.vuln.result }} |"

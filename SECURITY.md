@@ -22,7 +22,7 @@ We aim to acknowledge reports within 7 days.
 
 ## Repository controls
 
-The CI workflow defines an aggregator job named `all checks passed`. Merges to
-`main` should wait for that check. Secret scanning and CodeQL also run.
-Direct pushes still run the full Actions matrix afterward; treat a red tip as
-not releasable.
+The `main` branch ruleset requires a pull request and the aggregator check
+`all checks passed`. Direct pushes to `main` are blocked. Pull requests run
+the ubuntu test lane; pushes to `main` still run the full 3-OS matrix.
+Secret scanning and CodeQL also run. Treat a red tip as not releasable.
