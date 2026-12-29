@@ -28,3 +28,5 @@ the ubuntu test lane; pushes to `main` still run the full 3-OS matrix.
 Merges performed with the GitHub Actions token skip that push workflow, so
 an owner-token merge is required to start the 3-OS matrix on `main`.
 Secret scanning and CodeQL also run. Treat a red tip as not releasable.
+Pack extraction rejects archive entry names that contain `..` before any
+file is written. See `internal/ingest/packzip.go`.
