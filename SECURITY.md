@@ -25,4 +25,6 @@ We aim to acknowledge reports within 7 days.
 The `main` branch ruleset requires a pull request and the aggregator check
 `all checks passed`. Direct pushes to `main` are blocked. Pull requests run
 the ubuntu test lane; pushes to `main` still run the full 3-OS matrix.
+Merges performed with the GitHub Actions token skip that push workflow, so
+an owner-token merge is required to start the 3-OS matrix on `main`.
 Secret scanning and CodeQL also run. Treat a red tip as not releasable.
