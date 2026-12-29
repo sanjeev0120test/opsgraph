@@ -123,6 +123,65 @@ func TestUnzipPackRejectsDotDot(t *testing.T) {
 	}
 }
 
+func TestUnzipPackRejectsAbsoluteEntryName(t *testing.T) {
+	assertUnzipPackRejectsUnsafeEntry(t, "/outside.txt")
+}
+
+func TestUnzipPackRejectsColonWindowsPath(t *testing.T) {
+	assertUnzipPackRejectsUnsafeEntry(t, `C:/outside.txt`)
+}
+
+func TestUnzipPackRejectsNestedDotDot(t *testing.T) {
+	assertUnzipPackRejectsUnsafeEntry(t, "foo/../../outside.txt")
+}
+
+func assertUnzipPackRejectsUnsafeEntry(t *testing.T, entryName string) {
+	t.Helper()
+	root := t.TempDir()
+	zipPath := filepath.Join(root, "bad.zip")
+	f, err := os.Create(zipPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	zw := zip.NewWriter(f)
+	w, err := zw.Create(entryName)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.Write([]byte("x")); err != nil {
+		t.Fatal(err)
+	}
+	if err := zw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+	dest := filepath.Join(root, "out")
+	if err := os.MkdirAll(dest, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := ingest.UnzipPack(zipPath, dest); err == nil {
+		t.Fatal("expected unsafe path error")
+	}
+	destEntries, err := os.ReadDir(dest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(destEntries) != 0 {
+		t.Fatalf("dest should stay empty, got %d entries", len(destEntries))
+	}
+	rootEntries, err := os.ReadDir(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range rootEntries {
+		if e.Name() != "bad.zip" && e.Name() != "out" {
+			t.Fatalf("file created outside dest: %s", e.Name())
+		}
+	}
+}
+
 func TestUnzipPackRejectsTooManyFiles(t *testing.T) {
 	dir := t.TempDir()
 	zipPath := filepath.Join(dir, "many.zip")
