@@ -247,7 +247,11 @@ jobs:
     timeout-minutes: 10
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(github.event_name == 'pull_request' && '{"include":[{"os":"ubuntu-24.04","race":true,"smoke":"full"}]}' || '{"include":[{"os":"ubuntu-24.04","race":true,"smoke":"full"},{"os":"macos-latest","race":false,"smoke":"compact"},{"os":"windows-latest","race":false,"smoke":"compact"}]}') }}
+      # macOS runs on the Intel pool: since late 2026 GitHub's arm64 macOS pool
+      # often cancels jobs after 15 minutes without a runner. The steps handle
+      # both architectures, and cross still builds darwin/arm64. Switch back to
+      # macos-latest once arm64 capacity recovers.
+      matrix: ${{ fromJSON(github.event_name == 'pull_request' && '{"include":[{"os":"ubuntu-24.04","race":true,"smoke":"full"}]}' || '{"include":[{"os":"ubuntu-24.04","race":true,"smoke":"full"},{"os":"macos-26-intel","race":false,"smoke":"compact"},{"os":"windows-latest","race":false,"smoke":"compact"}]}') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
