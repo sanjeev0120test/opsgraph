@@ -46,9 +46,6 @@ jobs:
     name: lint
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -180,9 +177,6 @@ jobs:
     name: PSScriptAnalyzer
     runs-on: ubuntu-24.04
     timeout-minutes: 2
-    permissions:
-      contents: read
-      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -221,9 +215,6 @@ jobs:
     name: staticcheck
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -256,9 +247,6 @@ jobs:
     name: test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: write
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(github.event_name == 'pull_request' && '{"include":[{"os":"ubuntu-24.04","race":true,"smoke":"full"}]}' || '{"include":[{"os":"ubuntu-24.04","race":true,"smoke":"full"},{"os":"macos-latest","race":false,"smoke":"compact"},{"os":"windows-latest","race":false,"smoke":"compact"}]}') }}
@@ -722,9 +710,6 @@ jobs:
     name: cover + fuzz
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -785,9 +770,6 @@ jobs:
     name: cross + release-pack
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
