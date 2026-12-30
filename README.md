@@ -325,7 +325,7 @@ See [SECURITY.md](SECURITY.md).
 
 - Deterministic JSON contracts and golden `opsgraph test` in CI.
 - `--format json` on inspection commands for automation.
-- License allowlist + govulncheck + CodeQL on PRs. No required SaaS.
+- License allowlist + govulncheck + CodeQL on PRs and main. No required SaaS.
 - Live-cluster client-go remains deferred; snapshot is the supported path.
 - GHES: workflows use `./` local actions after checkout (not github.com-only `$/`).
 

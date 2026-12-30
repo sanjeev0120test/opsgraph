@@ -7,8 +7,6 @@ name: ci
 # Do not set actions/cache lookup-only. That input skips the download, so
 # pull requests recompile. A primary-key hit restores and does not upload.
 # Keys are go.sum + OS + arch + job, so a source-only change reuses objects.
-# Stay on actions/cache v4.2.4. v5+ uses a new cache service and would miss
-# the entries saved by run 36264189646.
 # Windows/macOS/arm64 stay on -short. Required aggregator: "all checks passed".
 # Pull requests run the ubuntu test lane only so macOS/Windows runner queues
 # cannot stretch the merge gate past a few minutes. Push to main still runs
@@ -984,7 +982,7 @@ jobs:
             echo "| actionlint | ${{ needs.actionlint.result }} |"
             echo "| dependency-review | ${{ needs.dependency-review.result }} |"
             echo ""
-            echo "CodeQL runs on PRs/schedule via \`codeql.yml\` (advisory; not in this aggregator to keep push wall-clock lean)."
+            echo "CodeQL runs on PRs, main pushes and a schedule via \`codeql.yml\` (advisory; not in this aggregator to keep push wall-clock lean)."
           } >> "$GITHUB_STEP_SUMMARY"
           echo "lint=${{ needs.lint.result }}"
           echo "installers=${{ needs.installers.result }}"
