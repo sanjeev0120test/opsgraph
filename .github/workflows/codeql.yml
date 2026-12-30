@@ -1,9 +1,11 @@
 name: codeql
 
-# Security analysis for Go. PR + weekly schedule (not every main push) to keep
-# day-to-day CI wall-clock free of a heavy analyzer.
+# Security analysis for Go. Runs on PRs, on pushes to main so default-branch
+# alerts stay current, and weekly. It is separate from the required ci gate.
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   schedule:
